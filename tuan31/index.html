@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHCN Tuần 31 — Lớp 11A2</title><style>
+:root{
+  color-scheme: light;
+  --bg:#f6f4ee; --bg2:#e6ebf2;
+  --panel:#ffffff; --panel-soft:#f8fafc;
+  --ink:#0f172a; --ink-soft:#475569;
+  --navy:#0f172a; --navy2:#1e3a5f;
+  --accent:#d97706; --accent-deep:#b45309; --accent-soft:#fef3c7;
+  --good:#15803d; --good-bg:#dcfce7;
+  --bad:#b91c1c; --bad-bg:#fee2e2;
+  --line:#b9c6d6;
+  --qcolor:#7c2d12; --qbg:#fff7ed;
+  --shadow3d:0 18px 40px rgba(15,23,42,.15), 0 4px 10px rgba(15,23,42,.08), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -3px 0 rgba(15,23,42,.045);
+  --shadow:0 14px 34px rgba(15,23,42,.13), 0 3px 8px rgba(15,23,42,.07), inset 0 1px 0 rgba(255,255,255,.9);
+  --t1:#0e7490; --t2:#1d4ed8; --t3:#be185d; --t4:#b45309;
+}
+*{box-sizing:border-box;}
+html{background:#f6f4ee;}
+html,body{height:100%;}
+body{
+  margin:0; font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;
+  background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 100%);
+  color:var(--ink); overflow:hidden;
+  display:flex; flex-direction:column; height:100dvh;
+}
+.topbar{
+  position:relative; z-index:20; flex:0 0 auto;
+  display:flex; align-items:center; gap:14px;
+  padding:5px 16px;
+  background:rgba(255,255,255,.92);
+  border-bottom:2px solid var(--line);
+}
+.topbar .cls{font-weight:800; font-size:16px; color:var(--navy); white-space:nowrap;}
+.topbar .cls b{color:var(--accent-deep);}
+.topbar .prog{flex:1; height:7px; background:var(--panel-soft); border:1px solid var(--line); border-radius:99px; overflow:hidden;}
+.topbar .prog i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--navy2),var(--accent)); border-radius:99px; transition:width .45s ease;}
+.deck{position:relative; z-index:5; flex:1 1 auto; min-height:0;}
+.slide{
+  position:absolute; inset:0; display:none;
+  padding:16px clamp(16px,4vw,56px) 14px;
+  overflow:hidden;
+}
+.slide.active{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  animation:slideIn .45s ease both;}
+@keyframes slideIn{from{opacity:0; transform:translateX(34px);}to{opacity:1; transform:none;}}
+.slide.back.active{animation-name:slideInBack;}
+@keyframes slideInBack{from{opacity:0; transform:translateX(-34px);}to{opacity:1; transform:none;}}
+@media (prefers-reduced-motion: reduce){ .slide.active{animation:none;} }
+
+.kicker{font-size:clamp(15px,1.9vw,21px); font-weight:800; letter-spacing:2.2px; text-transform:uppercase; color:var(--accent-deep);}
+.kicker.navy{color:var(--navy2);}
+h1.slide-title{margin:10px 0 8px; font-size:clamp(38px,5.4vw,58px); line-height:1.12; font-weight:900;}
+h2.slide-title{margin:8px 0 10px; font-size:clamp(30px,4.4vw,48px); line-height:1.15; font-weight:900;}
+.subtitle{font-size:clamp(21px,2.8vw,28px); color:var(--ink-soft); font-weight:600; margin:2px 0;}
+.body-text{font-size:clamp(22px,2.7vw,29px); line-height:1.5; max-width:920px; margin:8px auto;}
+.panel{
+  background:linear-gradient(180deg,#ffffff,#f8fafc); border:2px solid var(--line); border-radius:24px;
+  box-shadow:var(--shadow3d); padding:clamp(16px,2.6vw,30px);
+  max-width:980px; width:100%; margin:10px auto;
+}
+.split{
+  display:grid; grid-template-columns:minmax(290px,39%) 1fr; gap:26px;
+  width:100%; max-width:1320px; margin:0 auto;
+  flex:1 1 auto; min-height:0; align-items:stretch;
+}
+.split.flip{grid-template-columns:1fr minmax(290px,39%);}
+.side-img{position:relative; border-radius:24px; overflow:hidden; border:2px solid var(--line); box-shadow:var(--shadow3d); min-height:0;}
+.side-img img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;}
+.side-main{display:flex; flex-direction:column; justify-content:flex-start; min-width:0; min-height:0; text-align:left; overflow-y:auto; scrollbar-width:thin;}
+.side-main>*{flex:none;}
+.side-main>*:first-child{margin-top:auto;}
+.side-main>*:last-child{margin-bottom:auto;}
+.side-main .kicker{text-align:left;}
+.side-main h2.slide-title{text-align:left;}
+
+/* bullet rows with icons */
+.points{display:flex; flex-direction:column; gap:13px; margin-top:8px;}
+.point{
+  display:flex; gap:14px; align-items:flex-start;
+  background:var(--panel); border:2px solid var(--line); border-radius:18px;
+  box-shadow:var(--shadow); padding:13px 18px;
+  font-size:clamp(22px,2.6vw,29px); line-height:1.42; text-align:left;
+}
+.point .ic{font-size:1.35em; line-height:1.25; flex:0 0 auto;}
+.point b{color:var(--navy2);}
+.point.alert{border-color:var(--bad); background:var(--bad-bg);}
+.point.alert b{color:var(--bad);}
+
+/* agenda cards (slide 2) */
+.agenda{display:grid; grid-template-columns:1fr 1fr; gap:18px; width:100%; max-width:1180px; margin:14px auto 0;}
+.agenda .card{
+  border-radius:22px; border:2px solid var(--line); background:var(--panel);
+  box-shadow:var(--shadow3d); padding:20px 24px; text-align:left;
+}
+.agenda .card h3{margin:0 0 8px; font-size:clamp(22px,2.7vw,30px); font-weight:900;}
+.agenda .card p{margin:0; font-size:clamp(21px,2.5vw,27px); line-height:1.45; color:var(--ink-soft);}
+.agenda .card.c1 h3{color:var(--t1);} .agenda .card.c2 h3{color:var(--t2);}
+.agenda .card.c3 h3{color:var(--t3);} .agenda .card.c4 h3{color:var(--t4);}
+
+/* quiz */
+.statement{
+  font-size:clamp(23px,3vw,33px); line-height:1.4; font-weight:800;
+  color:var(--qcolor); background:var(--qbg);
+  border:2px solid var(--accent); border-radius:20px;
+  padding:18px 24px; margin:6px 0 16px; text-align:left;
+  box-shadow:var(--shadow);
+}
+.opts{display:flex; flex-direction:column; gap:12px; width:100%;}
+.opt-btn{
+  font-family:inherit; text-align:left; cursor:pointer;
+  font-size:clamp(21px,2.5vw,28px); line-height:1.35; font-weight:600;
+  background:var(--panel); color:var(--ink);
+  border:2px solid var(--line); border-radius:18px;
+  padding:14px 20px; box-shadow:var(--shadow);
+  transition:transform .15s ease, border-color .15s ease;
+}
+.opt-btn:hover:not(:disabled){border-color:var(--accent); transform:translateY(-2px);}
+.opt-btn:disabled{cursor:default;}
+.opt-btn.correct{background:var(--good-bg); border-color:var(--good); color:var(--good);}
+.opt-btn.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
+.opt-btn.dim{opacity:.45;}
+.explain{
+  display:none; margin-top:14px; text-align:left;
+  background:var(--panel-soft); border:2px solid var(--line); border-radius:18px;
+  padding:14px 20px; font-size:clamp(20px,2.4vw,26px); line-height:1.45;
+}
+.explain.show{display:block; animation:slideIn .35s ease both;}
+.explain .verdict{font-weight:900; margin-bottom:6px; font-size:1.08em;}
+.explain .verdict.ok{color:var(--good);}
+.explain .verdict.no{color:var(--bad);}
+.explain p{margin:0;}
+
+/* reveal cards */
+.rv-item{
+  border:2px solid var(--accent); border-radius:20px; background:var(--accent-soft);
+  box-shadow:var(--shadow); overflow:hidden; text-align:left; margin-top:12px;
+}
+.rv-item .memo-head{
+  cursor:pointer; padding:15px 22px; font-weight:800;
+  font-size:clamp(20px,2.4vw,26px); color:var(--accent-deep);
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+}
+.rv-item .memo-hint{font-size:.72em; font-weight:700; color:var(--ink-soft); white-space:nowrap;}
+.rv-item .memo-body{display:none; background:var(--panel); padding:16px 22px; border-top:2px dashed var(--accent);}
+.rv-item.open .memo-body{display:block; animation:slideIn .35s ease both;}
+.rv-item .memo-body p, .rv-item .memo-body li{font-size:clamp(22px,2.6vw,29px); line-height:1.45;}
+.rv-item .memo-body ul{margin:4px 0; padding-left:24px;}
+.rv-item .memo-body p{margin:4px 0;}
+.rv-count{font-weight:800; color:var(--ink-soft); font-size:clamp(15px,1.8vw,19px); margin-top:10px;}
+.rv-intro{font-size:clamp(19px,2.2vw,24px); font-weight:700; color:var(--ink-soft); margin:10px 0 2px;}
+
+/* video */
+.video-frame{
+  flex:none; width:min(980px,94%); aspect-ratio:16/9;
+  border-radius:22px; overflow:hidden; border:2px solid var(--line);
+  box-shadow:var(--shadow3d); background:#000; margin:10px auto 0;
+}
+.video-frame iframe{width:100%; height:100%; border:0; display:block;}
+.video-frame video{width:100%; height:100%; display:block; background:#000;}
+.video-cap{font-size:clamp(20px,2.3vw,25px); color:var(--ink-soft); font-weight:600; margin-top:12px;}
+
+/* big quote (teacher closing) */
+.big-quote{
+  font-size:clamp(26px,3.6vw,42px); line-height:1.45; font-weight:800; color:var(--navy);
+  margin:6px 0 14px;
+}
+.big-quote .hl{color:var(--accent-deep);}
+
+/* buttons */
+.btn{
+  font-family:inherit; cursor:pointer; border:2px solid var(--line);
+  background:var(--panel); color:var(--ink); border-radius:99px;
+  font-weight:800; font-size:clamp(18px,2.2vw,24px); padding:12px 30px;
+  box-shadow:var(--shadow); transition:transform .15s ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-start{
+  background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; border-color:transparent;
+  font-size:clamp(22px,3vw,30px); padding:15px 46px; margin-top:16px;
+}
+.btn-link{
+  display:inline-block; text-decoration:none; cursor:pointer;
+  background:linear-gradient(135deg,var(--t2),var(--navy2)); color:#fff;
+  font-weight:800; font-size:clamp(20px,2.5vw,27px);
+  padding:15px 34px; border-radius:99px; box-shadow:var(--shadow3d);
+  transition:transform .15s ease; margin-top:14px;
+}
+.btn-link:hover{transform:translateY(-2px) scale(1.02);}
+
+/* nav */
+.nav{
+  position:relative; z-index:20; flex:0 0 auto;
+  display:flex; align-items:center; gap:12px;
+  padding:8px 16px calc(8px + env(safe-area-inset-bottom));
+}
+.nav .spacer{flex:1;}
+.nav-btn{
+  font-family:inherit; cursor:pointer; border:2px solid var(--line);
+  background:var(--panel); color:var(--ink); border-radius:99px;
+  font-weight:800; font-size:17px; padding:9px 24px; box-shadow:var(--shadow);
+  transition:transform .15s ease;
+}
+.nav-btn.primary{background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; border-color:transparent;}
+.nav-btn:hover{transform:translateY(-2px);}
+.nav-btn[hidden]{display:none;}
+.slide-num{font-size:15px; font-weight:700; color:var(--ink-soft); padding:0 10px;}
+.gate-note{font-size:15px; font-weight:700; color:var(--accent-deep);}
+
+/* Nút cuộn dọc: chỉ hiện ở slide có nội dung dài hơn khung hình */
+.slide.tall{justify-content:flex-start; overflow-y:auto; scrollbar-width:thin;}
+.scroll-btn{
+  position:absolute; right:18px; bottom:16px; z-index:30;
+  display:flex; align-items:center; gap:8px;
+  font-family:inherit; cursor:pointer; border:2px solid var(--line);
+  background:var(--panel); color:var(--navy); border-radius:99px;
+  font-weight:800; font-size:16px; padding:10px 20px; box-shadow:var(--shadow3d);
+  transition:transform .15s ease;
+}
+.scroll-btn:hover{transform:translateY(-2px);}
+.scroll-btn[hidden]{display:none;}
+.scroll-btn .arr-ic{font-size:19px; line-height:1;}
+
+@media (max-height:840px){
+  .slide{padding-top:10px; padding-bottom:8px;}
+  h1.slide-title{font-size:clamp(32px,4.6vw,46px);}
+  h2.slide-title{font-size:clamp(25px,3.8vw,38px); margin:5px 0 7px;}
+  .point{font-size:clamp(19px,2.3vw,24px); padding:10px 15px;}
+  .points{gap:9px;}
+  .statement{font-size:clamp(20px,2.6vw,27px); padding:13px 19px; margin-bottom:11px;}
+  .opt-btn{font-size:clamp(19px,2.3vw,24px); padding:10px 16px;}
+  .opts{gap:9px;}
+  .explain{font-size:clamp(18px,2.1vw,22px); padding:10px 16px; margin-top:10px;}
+  .agenda .card p{font-size:clamp(18px,2.1vw,22px);}
+  .agenda .card h3{font-size:clamp(19px,2.4vw,25px);}
+  .rv-item .memo-body p, .rv-item .memo-body li{font-size:clamp(19px,2.3vw,23px);}
+  .big-quote{font-size:clamp(22px,3.1vw,34px);}
+  .video-frame{width:min(900px,94%,calc((100dvh - 300px) * 16 / 9));}
+}
+@media (max-width:760px){
+  .split,.split.flip{grid-template-columns:1fr;}
+  .side-img{min-height:170px;}
+  .agenda{grid-template-columns:1fr;}
+  .topbar .cls{font-size:13px;}
+}
+
+/* SHCN tuan 15 additions */
+.video-frame.vertical{width:min(400px,82vw,calc((100dvh - 300px) * 9 / 16)); aspect-ratio:9/16;}
+.big-q{font-size:clamp(30px,4.6vw,54px); line-height:1.3; font-weight:900; color:var(--qcolor);
+  background:var(--qbg); border:3px solid var(--accent); border-radius:26px; padding:30px 36px;
+  box-shadow:var(--shadow3d); max-width:1020px; margin:14px auto;}
+.q-num{display:inline-block; background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff;
+  font-weight:900; font-size:clamp(18px,2.2vw,24px); padding:8px 26px; border-radius:99px;}
+.src-note{font-size:clamp(16px,1.9vw,20px); color:var(--ink-soft); font-weight:600; line-height:1.5; max-width:1020px;}
+@media (max-height:840px){
+  .big-q{font-size:clamp(25px,3.8vw,40px); padding:20px 26px;}
+  .video-frame.vertical{width:min(340px,82vw,calc((100dvh - 260px) * 9 / 16));}
+}
+
+/* SHCN tuan 16 additions + standing fixes */
+/* Anh tron khung, khong cat dau/mat: contain tren nen kem */
+.side-img{background:#fff7e8;}
+.side-img img{object-fit:contain !important; background:#fff7e8;}
+/* Quiz opts: 1 cot doc, chu wrap day du (tranh bay .tf pill ngang) */
+.side-main .opts{display:flex !important; flex-direction:column !important; gap:12px; width:100%;}
+.side-main .opt-btn{white-space:normal !important; word-break:break-word; text-align:left; width:100%;}
+.opt-btn.correct{background:#dcfce7 !important; border-color:#16a34a !important; color:#14532d !important;}
+.opt-btn.wrong{background:#fee2e2 !important; border-color:#dc2626 !important; color:#7f1d1d !important;}
+.opt-btn.dim{opacity:.55;}
+.video-frame{flex:none;}
+.big-q{font-size:clamp(30px,4.6vw,54px); line-height:1.3; font-weight:900; color:var(--qcolor);
+  background:var(--qbg); border:3px solid var(--accent); border-radius:26px; padding:30px 36px;
+  box-shadow:var(--shadow3d); max-width:1020px; margin:14px auto;}
+.q-num{display:inline-block; background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff;
+  font-weight:900; font-size:clamp(18px,2.2vw,24px); padding:8px 26px; border-radius:99px;}
+.src-note{font-size:clamp(16px,1.9vw,20px); color:var(--ink-soft); font-weight:600; line-height:1.5; max-width:1020px;}
+.quote-box{font-size:clamp(24px,3.2vw,38px); line-height:1.45; font-weight:800; color:var(--navy);
+  background:var(--qbg); border:3px solid var(--accent); border-radius:24px; padding:26px 30px;
+  box-shadow:var(--shadow3d); text-align:left;}
+@media (max-height:840px){
+  .big-q{font-size:clamp(25px,3.8vw,40px); padding:20px 26px;}
+  .quote-box{font-size:clamp(21px,2.7vw,30px); padding:18px 22px;}
+}
+
+/* Tu kiem diem + bat vit (co yeu cau 24/12) */
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:1180px;text-align:left}
+.q-card{background:var(--qbg);border:3px solid var(--accent);border-radius:22px;padding:18px 22px;box-shadow:var(--shadow3d);font-size:clamp(19px,2.3vw,26px);line-height:1.4;font-weight:700}
+.q-card b{color:var(--t3)}
+.duck-pond{position:relative;width:100%;max-width:1080px;height:300px;border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#bae6fd,#38bdf8 55%,#0284c7);border:4px solid #0369a1;box-shadow:var(--shadow3d)}
+.duck{position:absolute;font-size:64px;animation:swim 7s ease-in-out infinite alternate;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+@keyframes swim{from{transform:translateX(0) scaleX(1)}49%{transform:translateX(38vw) scaleX(1)}51%{transform:translateX(38vw) scaleX(-1)}to{transform:translateX(0) scaleX(-1)}}
+.duck-name{font-size:clamp(38px,5.5vw,64px);font-weight:900;color:var(--navy);min-height:1.25em}
+.duck-q{font-size:clamp(22px,3vw,34px);font-weight:800;color:var(--t3);max-width:1000px;line-height:1.4;min-height:2.6em}
+.duck-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+@media(max-width:760px){.q-grid{grid-template-columns:1fr}.duck-pond{height:220px}.duck{font-size:46px}}
+/* Slide gop tu kiem diem + bat vit: anh gon mot ben (co yeu cau 24/12) */
+.merged-duck{display:grid;grid-template-columns:minmax(260px,30%) 1fr;gap:22px;width:100%;max-width:1500px;align-items:start;text-align:left}
+.merged-duck .duck-side{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.merged-duck .duck-img{width:100%;height:auto;object-fit:contain;background:#fff7e8;border:4px solid var(--accent);border-radius:24px;box-shadow:var(--shadow3d)}
+.merged-duck .duck-name{font-size:clamp(28px,3.4vw,44px);text-align:center}
+.merged-duck .duck-q{font-size:clamp(19px,2.2vw,27px);min-height:0;text-align:center}
+.merged-duck .duck-btns{justify-content:center}
+.merged-duck .q-grid{max-width:none;gap:12px}
+.merged-duck .q-card{font-size:clamp(17px,1.9vw,23px);padding:14px 18px}
+.merged-duck .src-note{max-width:none;margin-top:12px}
+@media(max-width:900px){.merged-duck{grid-template-columns:1fr}.merged-duck .duck-img{max-width:420px;margin:0 auto}}
+
+/* Game bat vit sinh dong (co yeu cau 24/12) */
+.duck-stage{position:relative;overflow:hidden;border-radius:24px;border:4px solid var(--accent);box-shadow:var(--shadow3d);background:#fff7e8}
+.duck-stage .duck-img{border:0;border-radius:0;box-shadow:none;display:block;transition:transform .35s}
+.duck-stage.running .duck-img{transform:scale(1.06) rotate(-.6deg)}
+.run-duck{position:absolute;bottom:8%;left:-18%;font-size:clamp(34px,4vw,54px);opacity:0;pointer-events:none;filter:drop-shadow(0 5px 4px rgba(0,0,0,.3));z-index:3}
+.duck-stage.running .run-duck{opacity:1;animation:duckRun 2.2s cubic-bezier(.45,.05,.55,1) forwards}
+.duck-stage.running .run-duck.d2{bottom:24%;animation-delay:.18s;font-size:clamp(28px,3.2vw,44px)}
+.duck-stage.running .run-duck.d3{bottom:3%;animation-delay:.38s}
+@keyframes duckRun{0%{left:-18%;transform:translateY(0) rotate(-6deg)}25%{transform:translateY(-22px) rotate(7deg)}50%{transform:translateY(0) rotate(-7deg)}75%{transform:translateY(-18px) rotate(6deg)}100%{left:88%;transform:translateY(0) rotate(-4deg)}}
+.catch-badge{position:absolute;inset:auto 10px 10px 10px;z-index:4;background:rgba(255,247,232,.94);border:3px dashed #ea580c;border-radius:18px;padding:8px 10px;text-align:center;font-weight:900;color:#9a3412;font-size:clamp(18px,2.2vw,26px);opacity:0;transform:translateY(16px) scale(.92);transition:.3s}
+.duck-stage.caught .catch-badge{opacity:1;transform:none}
+.feather{position:absolute;z-index:5;pointer-events:none;font-size:26px;animation:featherFly 1.1s ease-out forwards}
+@keyframes featherFly{to{transform:translate(var(--fx),var(--fy)) rotate(260deg);opacity:0}}
+.duck-name.flicker{animation:nameFlicker .12s infinite alternate}
+@keyframes nameFlicker{from{transform:rotate(-1.2deg) scale(.97)}to{transform:rotate(1.2deg) scale(1.03)}}
+.duck-name.caught-pop{animation:caughtPop .65s cubic-bezier(.2,1.6,.4,1)}
+@keyframes caughtPop{0%{transform:scale(.6)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+.duck-btns button:disabled{opacity:.55;cursor:wait}
+/* Quiz chot: bo khoang trong dau slide, ghim noi dung len tren (co yeu cau 24/12) */
+.slide.quiz-top{justify-content:flex-start !important;}
+.slide.quiz-top .side-main{justify-content:flex-start !important;}
+.slide.quiz-top .side-main>*:first-child{margin-top:0 !important;}
+.slide.quiz-top .side-main>*:last-child{margin-bottom:0 !important;}
+/* Frame hinh can bang voi slide (co yeu cau 24/12): moi slide anh-chu dung chung
+   mot ti le khung 4/3, khung can giua theo chieu doc ngang tam cot chu,
+   anh hien tron trong khung (contain, nen kem) khong cat dau/mat,
+   khong con khoang trong lon tren/duoi khung. */
+.split{grid-template-columns:minmax(320px,42%) 1fr !important; align-items:center !important; max-width:1400px !important;}
+.split.flip{grid-template-columns:1fr minmax(320px,42%) !important;}
+.side-img{align-self:center !important; justify-self:center; width:100%; max-width:640px;
+  aspect-ratio:4/3; max-height:min(68dvh,660px); min-height:0 !important; margin:auto;}
+.side-img img{position:absolute !important; inset:0; width:100% !important; height:100% !important;
+  object-fit:contain !important; display:block;}
+/* Anh chan dung doc (Bac Ho): khung doc rieng, gon va can giua */
+.side-img.portrait{aspect-ratio:3/4; max-width:min(440px,100%); max-height:min(70dvh,680px);}
+.side-main{justify-content:flex-start !important;}
+@media (max-height:840px){
+  .side-img{max-height:min(64dvh,560px);}
+  .side-img.portrait{max-height:min(66dvh,580px);}
+}
+@media (max-width:760px){
+  .split,.split.flip{grid-template-columns:1fr !important; align-content:center;}
+  .side-img{width:min(560px,100%); aspect-ratio:16/10; max-height:34dvh;}
+  .side-img.portrait{width:min(300px,80%); aspect-ratio:3/4; max-height:40dvh;}
+}
+
+
+.side-img img{object-fit:contain;background:#fff7e8} .fb{font-size:26px;font-weight:800;min-height:36px}
+.opt-btn.correct{background:var(--good-bg);border-color:var(--good)} .opt-btn.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.nav{display:flex;gap:12px;justify-content:center;padding:8px} .nav button{font-size:20px;font-weight:800;padding:10px 26px;border-radius:99px;border:2px solid var(--line);background:#fff;cursor:pointer}
+</style></head><body>
+<div class="topbar"><span class="cls">SHCN <b>Tuần 31</b> · 11A2</span><div class="prog"><i id="bar"></i></div><span id="cnt"></span></div>
+<main class="deck">
+<section class="slide active"><div class="split"><div class="side-img" style="background:linear-gradient(160deg,#fef3c7,#dbeafe);display:flex;align-items:center;justify-content:center"><div style="font-size:150px">🏃</div></div><div class="side-main"><div class="kicker">SHCN Tuần 31 · Lớp 11A2 · HKII 2025–2026</div><h1 class="slide-title">Ôn tập học kỳ II — Bứt tốc về đích</h1><p class="subtitle">20–25/04/2026 · Trường THPT chuyên Thoại Ngọc Hầu</p><p class="body-text">Bản tương tác dựng bổ sung ngày 25/12/2026 theo định hướng sinh hoạt chủ nhiệm hằng tuần của Ban Giám hiệu và lịch năm học (thư mục nguồn không còn file gốc tuần này) — dùng làm minh chứng quy trình, không thay thế văn bản gốc.</p></div></div></section>
+<section class="slide"><div class="kicker">Nội dung tiết sinh hoạt</div><h2 class="slide-title">4 phần chính</h2><div class="agenda">
+<div class="card c1"><h3>Phần I</h3><p>Thông tin &amp; nề nếp</p></div><div class="card c2"><h3>Phần II</h3><p>Tuyên truyền</p></div>
+<div class="card c3"><h3>Phần III</h3><p>Học tập &amp; làm theo Bác</p></div><div class="card c4"><h3>Phần IV</h3><p>Chuyên đề · Tự kiểm điểm · Âm nhạc</p></div></div></section>
+<section class="slide"><div class="split"><div class="side-img" style="background:linear-gradient(160deg,#fef3c7,#dbeafe);display:flex;align-items:center;justify-content:center"><div style="font-size:150px">📌</div></div><div class="side-main"><div class="kicker">Phần I · Thông tin &amp; nề nếp</div><h2 class="slide-title">Những điều cần lưu ý</h2><div class="points"><div class="point"><span class="ic">📌</span><div>Đường đua HKII: rà soát điểm các môn, xác định môn cần bứt tốc</div></div><div class="point"><span class="ic">📌</span><div>Lịch ôn tập – kiểm tra cuối kỳ: theo dõi thông báo nhà trường</div></div><div class="point"><span class="ic">📌</span><div>Giữ sức khỏe mùa nắng nóng: uống đủ nước, ngủ đủ giấc</div></div></div></div></div></section>
+<section class="slide"><div class="kicker">Quiz nhanh — bấm mới hiện đáp án</div><div class="statement">Cách ôn tập hiệu quả nhất trước kỳ thi?</div><div class="opts"><button class="opt-btn" onclick="ans(this,true)">A. A. Ôn theo đề cương, luyện đề, sửa lỗi sai</button><button class="opt-btn" onclick="ans(this,false)">B. B. Thức trắng đêm học thuộc</button><button class="opt-btn" onclick="ans(this,false)">C. C. Chỉ học môn mình thích</button></div><p class="fb"></p></section>
+<section class="slide"><div class="split flip"><div class="side-main"><div class="kicker">Phần II · Tuyên truyền</div><h2 class="slide-title">Hiểu để tự bảo vệ mình</h2><div class="points"><div class="point"><span class="ic">📌</span><div>Phòng chống đuối nước mùa hè: không tắm sông, kênh rạch nơi không an toàn</div></div><div class="point"><span class="ic">📌</span><div>An toàn điện, phòng cháy trong mùa khô nóng</div></div><div class="point"><span class="ic">📌</span><div>Sử dụng mạng xã hội văn minh, cảnh giác lừa đảo trực tuyến</div></div></div></div><div class="side-img" style="background:linear-gradient(160deg,#fef3c7,#dbeafe);display:flex;align-items:center;justify-content:center"><div style="font-size:150px">🛡️</div></div></div></section>
+<section class="slide"><div class="kicker">Quiz nhanh — bấm mới hiện đáp án</div><div class="statement">Bác Hồ học tập suốt đời thể hiện qua điều gì?</div><div class="opts"><button class="opt-btn" onclick="ans(this,true)">A. A. Tự học ngoại ngữ, đọc sách mỗi ngày dù bận việc nước</button><button class="opt-btn" onclick="ans(this,false)">B. B. Chỉ học khi còn đi học</button><button class="opt-btn" onclick="ans(this,false)">C. C. Học để lấy bằng</button></div><p class="fb"></p></section>
+<section class="slide"><div class="split"><div class="side-img" style="background:linear-gradient(160deg,#fef3c7,#dbeafe);display:flex;align-items:center;justify-content:center"><div style="font-size:150px">🌸</div></div><div class="side-main"><div class="kicker">Phần III · Học tập &amp; làm theo Bác</div><h2 class="slide-title">Học tập suốt đời theo gương Bác</h2><p class="body-text" style="text-align:left">Bác Hồ tự học nhiều ngoại ngữ, đọc sách báo hằng ngày. Ôn thi là lúc rèn thói quen tự học bền bỉ, không học tủ, không gian lận.</p><p class="subtitle">Nguồn tư liệu: Bảo tàng Hồ Chí Minh — <a href="https://baotanghochiminh.vn" target="_blank" rel="noopener">baotanghochiminh.vn</a></p></div></div></section>
+<section class="slide"><div class="kicker">Thảo luận</div><h2 class="slide-title">Bài học vận dụng</h2><div class="statement">Tuần này em sẽ làm 1 việc cụ thể nào để thực hiện chủ đề sinh hoạt?</div><button class="opt-btn" onclick="this.nextElementSibling.style.display='block'">Hiện gợi ý thảo luận</button><p class="body-text" style="display:none">Chia sẻ theo cặp 2 phút, rồi mời 2 bạn nói trước lớp: việc làm — thời gian — cách kiểm chứng.</p></section>
+<section class="slide"><div class="kicker">Phần IV · Sinh hoạt chuyên đề</div><h2 class="slide-title">Kế hoạch ôn tập 3 tuần</h2><div class="points"><div class="point"><span class="ic">📌</span><div>Tuần 1: hệ thống kiến thức theo đề cương từng môn</div></div><div class="point"><span class="ic">📌</span><div>Tuần 2: luyện đề, bấm giờ, chữa lỗi</div></div><div class="point"><span class="ic">📌</span><div>Tuần 3: rà soát điểm yếu, giữ nhịp sinh hoạt ổn định</div></div></div></section>
+<section class="slide"><div class="kicker">Tự kiểm điểm · Bắt vịt 🦆</div><h2 class="slide-title">Ai sẽ chia sẻ?</h2>
+<div class="statement" id="duckQ">Bấm nút để bắt một chú vịt chọn tổ và câu hỏi tự kiểm điểm.</div>
+<button class="opt-btn" onclick="duck()">🦆 Bắt một chú vịt</button><p class="body-text" id="duckOut"></p></section>
+<section class="slide"><div class="kicker">Quà tặng âm nhạc</div><h2 class="slide-title">Hello Vietnam — Chào Việt Nam</h2>
+<div class="panel"><iframe width="100%" height="420" src="https://www.youtube.com/embed/j9VLOXdx9VQ?cc_load_policy=0&rel=0" title="video" frameborder="0" allowfullscreen></iframe></div>
+<p class="subtitle">Chúc các em một tuần học tập hiệu quả và ý nghĩa!</p></section></main>
+<div class="nav"><button onclick="go(-1)">← Trước</button><button onclick="go(1)">Tiếp →</button></div>
+<script>
+let cur=0;const S=[...document.querySelectorAll('.slide')];
+function show(){S.forEach((s,i)=>s.classList.toggle('active',i===cur));document.getElementById('bar').style.width=((cur+1)/S.length*100)+'%';document.getElementById('cnt').textContent=(cur+1)+' / '+S.length;}
+function go(d){cur=Math.max(0,Math.min(S.length-1,cur+d));show();}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+function ans(btn,ok){const box=btn.closest('.slide');box.querySelectorAll('.opt-btn').forEach(b=>b.disabled=true);btn.classList.add(ok?'correct':'wrong');box.querySelector('.fb').textContent=ok?'✅ Chính xác!':'❌ Chưa đúng — cả lớp cùng suy nghĩ lại nhé.';}
+const QS=["Tuần qua em tự hào nhất điều gì?","Điều gì em chưa làm tốt, tuần tới sửa thế nào?","Em đã giúp bạn nào trong lớp chưa?","Mục tiêu học tập tuần tới của em là gì?","Em cam kết 1 hành động cụ thể nào?","Điều em muốn cảm ơn thầy cô/bạn bè là gì?"];
+let used=[];
+function duck(){let pool=[1,2,3,4].filter(t=>!used.includes(t));if(!pool.length){used=[];pool=[1,2,3,4];}
+const t=pool[Math.floor(Math.random()*pool.length)];used.push(t);
+document.getElementById('duckOut').textContent='🦆 Tổ '+t+' — '+QS[Math.floor(Math.random()*QS.length)]+' (đã gọi '+used.length+'/4 tổ, không trùng)';}
+show();
+</script></body></html>
